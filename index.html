@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Nguyen Van Tuan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #333;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 50px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.4em;
+            font-weight: 400;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .header .title {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #4a7c6f;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            font-size: 0.85em;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .contact-info a {
+            color: #555;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: #4a7c6f;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(to right, #4a7c6f, #2c5f54);
+            margin: 20px 0 30px;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #4a7c6f;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .summary {
+            font-size: 0.92em;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88em;
+        }
+
+        .skills-table tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .skills-table td {
+            padding: 8px 0;
+            vertical-align: top;
+        }
+
+        .skills-table td:first-child {
+            width: 160px;
+            font-weight: 700;
+            color: #4a7c6f;
+            padding-right: 20px;
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+        }
+
+        .experience-item .role {
+            font-weight: 700;
+            font-size: 0.92em;
+        }
+
+        .experience-item .company {
+            font-size: 0.88em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .experience-item .desc {
+            font-size: 0.88em;
+            line-height: 1.6;
+        }
+
+        .experience-item .desc ul {
+            padding-left: 18px;
+        }
+
+        .experience-item .desc li {
+            margin-bottom: 4px;
+        }
+
+        /* PROJECTS - Card Style */
+        .project-category {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            margin-top: 24px;
+        }
+
+        .project-category:first-child {
+            margin-top: 0;
+        }
+
+        .project-category .marker {
+            color: #c0392b;
+            font-size: 0.8em;
+        }
+
+        .project-category .label {
+            font-size: 0.78em;
+            font-weight: 700;
+            color: #c0392b;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .project-card {
+            border-left: 4px solid #4a7c6f;
+            padding: 16px 22px;
+            margin-bottom: 16px;
+            background: #f8fafa;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin-bottom: 8px;
+        }
+
+        .project-name {
+            font-weight: 700;
+            font-size: 0.94em;
+            color: #222;
+        }
+
+        .project-meta {
+            font-size: 0.82em;
+            color: #777;
+        }
+
+        .project-desc {
+            font-size: 0.87em;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .project-tech {
+            font-size: 0.83em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .project-tech strong {
+            color: #4a7c6f;
+            font-weight: 700;
+        }
+
+        .project-links {
+            margin-top: 6px;
+            font-size: 0.82em;
+        }
+
+        .project-links a {
+            color: #4a7c6f;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .cv-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 40px 50px;
+            }
+            .project-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+            <h1>Nguyen Van Tuan</h1>
+            <div class="title">Flutter / Mobile Developer</div>
+            <div class="contact-info">
+                <span><i class="fa-solid fa-envelope"></i> nguyenvantuan487t@gmail.com</span>
+                <span><i class="fa-solid fa-phone"></i> 0905 766 487</span>
+                <span><i class="fa-solid fa-location-dot"></i> K5/25 Nguyễn Cao, Đà Nẵng</span>
+            </div>
+            <div class="contact-info">
+                <span><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/nguy%E1%BB%85n-v%C4%83n-tu%E1%BA%A5n/">linkedin.com/in/nguyễn-văn-tuấn</a></span>
+                <span><i class="fa-brands fa-github"></i> <a href="https://github.com/NguyenvantuanT">github.com/NguyenvantuanT</a></span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">Professional Summary</div>
+        <p class="summary">
+            Flutter / Mobile Application Developer with 1+ year of experience designing, building and shipping production mobile apps <strong>end-to-end</strong> — from requirements analysis and UI to backend integration, payments, CI/CD and store release. Sole or lead developer on <strong>10+ Flutter applications</strong>, several live on the App Store and Google Play, across <strong>AR/logistics, healthcare, construction, real estate, AI travel booking, edtech, health tracking</strong> and internal enterprise tools — serving both French and Vietnamese clients. Capable of managing entire project lifecycle independently as a solo developer. Strong at integrating Flutter apps with Firebase, Supabase, REST APIs and Stripe/In-app Purchase payments, and delivering multilingual, real-time, payment-enabled apps for iOS and Android.
+        </p>
+
+        <div class="section-title">Core Technical Skills</div>
+        <table class="skills-table">
+            <tr>
+                <td>Languages</td>
+                <td>Dart</td>
+            </tr>
+            <tr>
+                <td>Mobile</td>
+                <td>Flutter (iOS & Android), Material/Cupertino, responsive & adaptive UI, custom animations</td>
+            </tr>
+            <tr>
+                <td>State / Arch</td>
+                <td>Provider, GetX, BLoC; Clean Architecture, MVVM, MVC</td>
+            </tr>
+            <tr>
+                <td>Networking</td>
+                <td>Dio, REST, WebSocket / Socket.IO</td>
+            </tr>
+            <tr>
+                <td>Backend</td>
+                <td>Firebase (Auth, Firestore, Storage, Messaging), Supabase, REST API</td>
+            </tr>
+            <tr>
+                <td>Payments</td>
+                <td>Stripe, In-app Purchase</td>
+            </tr>
+            <tr>
+                <td>Maps & Location</td>
+                <td>Google Maps, Geolocator, Geocoding</td>
+            </tr>
+            <tr>
+                <td>Auth</td>
+                <td>Email/OTP, Google, Apple, Facebook Sign-In, Firebase Auth</td>
+            </tr>
+            <tr>
+                <td>Tooling / DevOps</td>
+                <td>Git, GitHub, CI/CD, Fastlane, FVM, App Store Connect & Google Play Console</td>
+            </tr>
+        </table>
+
+        <div class="section-title">Professional Experience</div>
+        <div class="experience-item">
+            <div class="role">Flutter Developer (Intern → Junior) — Tekup JSC</div>
+            <div class="company">12/2024 – Present</div>
+            <div class="desc">
+                <ul>
+                    <li>Develop mobile projects on the Flutter platform for French & Vietnamese clients</li>
+                    <li>Manage entire projects solo: from requirements analysis (BA), UI design to API integration and store deployment</li>
+                    <li>In charge of department culture and corporate culture at the company</li>
+                    <li>Participate in internal study groups</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-title">Selected Projects</div>
+
+        <div class="project-category">
+            <span class="marker">&#9654;</span>
+            <span class="label">AR & Logistics</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Packler — AR Moving & Volume Scanner</span>
+                <span class="project-meta">2 Devs · 09/2025 – 02/2026</span>
+            </div>
+            <div class="project-desc">
+                Scan belongings to <strong>measure dimensions & calculate volume using AR</strong>, automatically summarize total volume and suggest the most suitable vehicle. Users select pickup/drop-off locations, view distance, and <strong>book a moving vehicle</strong> in just a few taps. Built-in chat for support throughout the process.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · GetX · Ultralytics YOLO · AR Flutter Plugin · GetStorage · App Links</div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Packler Admin — Real-time Driver Tracking</span>
+                <span class="project-meta">2 Devs · Customer: French</span>
+            </div>
+            <div class="project-desc">
+                Admin app for companies to <strong>monitor drivers during delivery & moving operations in real-time</strong>, manage logistics and routes via Google Maps. Developed core AR functionality and integrated backend APIs.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · REST APIs · Google Maps · Geolocator · WebSocket (real-time) · MVC · Firebase FCM</div>
+        </div>
+
+        <div class="project-category">
+            <span class="marker">&#9654;</span>
+            <span class="label">Solo Projects (Full Ownership)</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Homyexpert Pro — Construction Bidding Platform</span>
+                <span class="project-meta">Solo · 09/2025 – 10/2025</span>
+            </div>
+            <div class="project-desc">
+                Platform connecting homeowners with construction businesses. Users post project requests, companies <strong>bid to win the job</strong>. Helps optimize costs and find the most reliable contractors. Managed entire project: BA, UI, API integration.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · GetX · GetStorage · App Links · In-app Purchase</div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">CME Manager — Medical Training & Conference</span>
+                <span class="project-meta">Solo · Customer: French</span>
+            </div>
+            <div class="project-desc">
+                App helping hospitals <strong>organize training courses for doctors</strong> and host professional conferences for networking and knowledge sharing. Integrated QR/Barcode scanning, push notifications, biometric auth. Published on both stores.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · Provider · Firebase Cloud Messaging · QR/Barcode Scanning · Shorebird · local_auth</div>
+            <div class="project-links">
+                <a href="https://apps.apple.com/us/app/cme-manager/id6756595780">App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.danang.cme.manager">Google Play</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Tuan Chau Training Center</span>
+                <span class="project-meta">Solo · 08/2025 – 09/2025</span>
+            </div>
+            <div class="project-desc">
+                Official internal platform of <strong>Tuan Chau Group</strong>: integrating training, events, courses, and missions. Delivers a modern learning and engagement experience, strengthening team connection across the organization.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · GetX · Shared Preferences · Video Player · RESTful APIs · Firebase · Push Notification</div>
+            <div class="project-links">
+                <a href="https://play.google.com/store/apps/details?id=com.tuanchau.app&hl=vi">Google Play</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Genki — Health & Calorie Tracking</span>
+                <span class="project-meta">Solo · 10/2025 – In progress</span>
+            </div>
+            <div class="project-desc">
+                Health tracking app for individuals & families. Calculates <strong>daily calorie intake</strong> and recommends personalized diet plans. Independently developed the entire project — UI, logic, and API integration — to present to clients.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · GetX · GetStorage · Supabase · Firebase · Push Notification · Apple Sign-In · Home Widget · Google Sign-In</div>
+        </div>
+
+        <div class="project-category">
+            <span class="marker">&#9654;</span>
+            <span class="label">Team Projects</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Gbalo — AI Travel Booking Platform</span>
+                <span class="project-meta">2 Devs · 04/2025 – 07/2025</span>
+            </div>
+            <div class="project-desc">
+                The <strong>first platform in Vietnam applying AI</strong> for fast travel service booking. Designed UI, developed core logic, integrated APIs, configured release and published to both stores.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · GetX · GetStorage · Facebook Auth · Google/Apple Sign-In · RESTful APIs · Firebase</div>
+            <div class="project-links">
+                <a href="https://play.google.com/store/apps/details?id=com.gbaloai.mobile">Google Play</a>
+                <a href="https://apps.apple.com/vn/app/gbalo/id6746928365">App Store</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">SWii — Real Estate App</span>
+                <span class="project-meta">4 Devs · 02/2025 – In progress</span>
+            </div>
+            <div class="project-desc">
+                Real estate app for the French market: search properties, create <strong>custom requests</strong>, manage & edit listings. Read documentation, implemented UI and integrated APIs.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · GetX · GetStorage · EasyLoading · Google Maps</div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Tekup Connection — Internal HR App</span>
+                <span class="project-meta">2 Devs · 01/2024 – Pending</span>
+            </div>
+            <div class="project-desc">
+                Internal Tekup app: manage <strong>records, rewards, remote/off requests</strong> — replacing previous workflows on Lark to simplify internal operations.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · Dio · GetX · GetStorage · Flutter_screenutil · Cached_network_image</div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-header">
+                <span class="project-name">Sata Word (EXAMHUB) — Edtech Platform</span>
+                <span class="project-meta">5+ Devs · 03/2024 – In progress</span>
+            </div>
+            <div class="project-desc">
+                Edtech platform <strong>connecting students to international exams</strong>, empowering Vietnamese youth for global integration. Read documentation, implemented UI and integrated APIs.
+            </div>
+            <div class="project-tech"><strong>Tech:</strong> Flutter · GetX · Shared Preferences · Dio · RESTful APIs · Firebase</div>
+            <div class="project-links">
+                <a href="https://play.google.com/store/apps/details?id=com.steg.satahub&hl=vi">Google Play</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
